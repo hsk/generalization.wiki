@@ -29,18 +29,18 @@ FluetとMorrisettのリージョン型システムや、MetaOCaml環境分類器
 Uncannily, Rémy's algorithm views the region containment as a test if a type variable is generalizable.
 不思議なことに、レミーのアルゴリズムは型変数が一般化されたリージョン包含テストとみなせます。
 
-- 1. Introduction はじめに
-- 2. Generalization 一般化
-- 3. Unsound generalization as memory mismanagement 不完全な
-- 4. Efficient generalization with levels
-- 5. Even more efficient level-based generalization
-- 6. Type Regions
-- 7. Discovery of levels 
+- [1. Introduction はじめに](1.はじめに)
+- [2. Generalization 一般化](2.一般化)
+- [3. Unsound generalization as memory mismanagement 不完全なメモリ管理などの一般化](3.不完全なメモリ管理などの一般化)
+- [4. Efficient generalization with levels レベルによる効率的な一般化](4.レベルによる効率的な一般化)
+- [5. Even more efficient level-based generalization](5. 更なるレベルベース一般化)
+- [6. Type Regions 型リージョン](6.型リージョン)
+- [7. Discovery of levels レベルの発見] (7.レベルの発見)
  
 Inside OCaml type checker
 OCaml内の型検査器
 
-- 8. Generalization with levels in OCaml
-- 9. Type Regions
-- 10. Creating fresh type variables
-- 11. The true complexity of generalization
+- [8. Generalization with levels in OCaml OCamlでのレベルによる一般化](8.OCamlでのレベルによる一般化)
+- [9. Type Regions 型リージョン](9.型リージョン)
+- [10. Creating fresh type variables 新鮮な型変数の生成](10.新鮮な型変数の生成)
+- [11. The true complexity of generalization 真の一般化の複雑さ](11.真の一般化の複雑さ)
