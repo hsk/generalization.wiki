@@ -20,26 +20,6 @@ Here is the end of its code
      ...
      let exp_list =
       List.map2
-        (fun (spat, sexp) (pat, slot) -> .... (* type checking of expressions *)
-          type_expect exp_env sexp pat.pat_type)
-        spat_sexp_list pat_slot_list in
-     ...
-     end_def();
-     List.iter2
-       (fun pat exp ->
-          if not (is_nonexpansive exp) then
-            iter_pattern (fun pat -> generalize_expansive env pat.pat_type) pat)
-       pat_list exp_list;
-     List.iter
-       (fun pat -> iter_pattern (fun pat -> generalize pat.pat_type) pat)
-       pat_list;
-     (List.combine pat_list exp_list, new_env, unpacks)
-```
-
-     begin_def ();
-     ...
-     let exp_list =
-      List.map2
         (fun (spat, sexp) (pat, slot) -> .... （* 式の型チェック *）
           type_expect exp_env sexp pat.pat_type)
         spat_sexp_list pat_slot_list in
