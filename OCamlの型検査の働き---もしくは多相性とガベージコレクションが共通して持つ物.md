@@ -1,6 +1,5 @@
 http://okmij.org/ftp/ML/generalization.html の翻訳
 
-# OCamlの型検査の働き - もしくは多相性とガベージコレクションが共通して持つ物
 # How OCaml type checker works -- or what polymorphism and garbage collection have in common
 
 There is more to Hindley-Milner type inference than the Algorithm W.
