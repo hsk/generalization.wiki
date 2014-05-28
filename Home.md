@@ -34,7 +34,7 @@ Uncannily, Rémy's algorithm views the region containment as a test if a type va
 - [2. Generalization 一般化](2.一般化)
 - [3. Unsound generalization as memory mismanagement メモリ管理ミスなどがある不完全な一般化](3.メモリ管理ミスなどがある不完全な一般化)
 - [4. Efficient generalization with levels レベルによる効率的な一般化](4.レベルによる効率的な一般化)
-- [5. Even more efficient level-based generalization](5. 更なるレベルベース一般化)
+- [5. Even more efficient level-based generalization さらに効率的なレベルベースの​​一般化](5.さらに効率的なレベルベースの​​一般化)
 - [6. Type Regions 型リージョン](6.型リージョン)
 - [7. Discovery of levels レベルの発見] (7.レベルの発見)
  
