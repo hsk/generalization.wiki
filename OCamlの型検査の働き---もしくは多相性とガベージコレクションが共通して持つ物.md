@@ -28,3 +28,19 @@ Fluet and Morrisett's type system for regions and MetaOCaml environment classifi
 FluetとMorrisettのリージョン型システムや、MetaOCaml環境分類器ではリージョン封じ込めの判定基準として型変数の一般化を使用しています。
 Uncannily, Rémy's algorithm views the region containment as a test if a type variable is generalizable.
 不思議なことに、レミーのアルゴリズムは型変数が一般化されたリージョン包含テストとみなせます。
+
+- 1. Introduction はじめに
+- 2. Generalization 一般化
+- 3. Unsound generalization as memory mismanagement 不完全な
+- 4. Efficient generalization with levels
+- 5. Even more efficient level-based generalization
+- 6. Type Regions
+- 7. Discovery of levels 
+ 
+Inside OCaml type checker
+OCaml内の型検査器
+
+- 8. Generalization with levels in OCaml
+- 9. Type Regions
+- 10. Creating fresh type variables
+- 11. The true complexity of generalization
