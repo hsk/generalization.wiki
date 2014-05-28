@@ -1,5 +1,5 @@
-## 10.The true complexity of generalization
-## 10.真の一般化の複雑さ
+## a.The true complexity of generalization
+## a.真の一般化の複雑さ
 
 レット OCamlでは、一般化ははるかに複雑で、先ほどスケッチしたものを超えています。このセクションでは、一般化の真の複雑さに感謝を支援することです。
 レット OCamlでは、式は一般的な形式を持っている
