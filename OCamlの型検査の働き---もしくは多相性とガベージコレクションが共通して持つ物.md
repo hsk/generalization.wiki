@@ -237,7 +237,7 @@ The next section gives the idea.
 次のセクションでは、アイデアを提供します。
 
 ## Unsound generalization as memory mismanagement
-## メモリ管理ミスなどの不健全一般化
+## メモリ管理ミスなどがある不完全な一般化
 
 This section begins to introduce the ideas behind Rémy's algorithm, relating them to region-based memory management.
 このセクションでは、領域ベースのメモリ管理にそれらを関連して、レミのアルゴリズムの背後にあるアイデアを導入し始めます。
@@ -248,7 +248,7 @@ In this section, the inferencer has the unsound generalization function that qua
 We type check in detail three trivial examples, and relate the inferring of unsound types with the common problems of the manual memory management, releasing memory still in use.
 私たちは詳細に3簡単な例を確認して入力し、まだ使用中のメモリを解放する手動のメモリ管理の一般的な問題との脆弱な型推論を関連付けます。
 The unsound generalization will be fixed in the next section, drawing the inspiration from the standard methods of preventing premature deallocation of resources.
-不健全な一般化は、資源の早期解除を防止する標準的な方法からインスピレーションを描く、次のセクションで修正する予定です。
+不完全な一般化は、次のセクションで修正しますが、リソースの早期割り当て解除を防止する標準的な方法からインスピレーションを引き出します。
 
 Although our Hindley-Milner type inferencer is toy, it shares many implementation decisions (and even some function names) with the real OCaml type checker. Understanding it will help when we turn to OCaml internals later on this page.
 我々のHindley-Milner型推論はおもちゃとはいえ、実際のOCamlの型検査と多くの実装方法（さらにいくつかの関数名）を共有しています。後でこのページはOCamlの内部の理解に取りかかったときに役立つでしょう。
@@ -256,7 +256,7 @@ Although our Hindley-Milner type inferencer is toy, it shares many implementatio
 Our toy language is the standard pure lambda-calculus with let.
 我々のtoy言語は、letのある標準的な純粋なλ計算です。
 Its expressions are
-その式は
+その式は以下のようになっています。
 
 ```
      type exp = 
@@ -279,18 +279,18 @@ Types are comprised of type variables, quantified type variables and function ty
 ```
 
 Type schemas in the Hindley-Milner system are in the prenex form (that is, universal quantifiers are all outside), and so the quantifiers need not be represented explicitly.
-Hindley-Milnerシステム内の型スキーマは（つまり、全称量化子は、すべて外にある）冠頭形であり、など量化子が明示的に表現する必要はない。
+Hindley-Milnerシステム内の型スキーマは（つまり、全称量化子は、すべて外にある）冠頭形であり、など量化子が明示的に表現する必要はありません。
 Types with QVar are type schemas; without -- simple types.
-型QVarは単純型ではないタイプスキーマです;
+型QVarは単純型ではなくタイプスキーマです;
 
 In the Prolog tradition, type variables are represented as reference cells.
 Prologの伝統では、型変数は参照セルとして表されます。
 An unbound variable contains the null or the self pointer -- or, in our case, the name of the variable for easy printing.
-unbound変数がNULLまたは自己のポインターが含まれています - あるいは、我々の場合、簡単にプリントできるの変数の名前。
+unbound変数がNULLまたは自己のポインターが含まれています - あるいは、我々の場合、簡単にプリントできるの変数の名前です。
 When a free type variable is unified with some type t', the reference cell is overwritten with the pointer to t'.
 自由な型変数が何らかの型t'に単一化されたときに、参照セルはt'へのポインタで上書きされます。
 To prevent cyclical (and, for us, unsound) types, the 'occurs check' is performed first: occurs tv t' traverses t' raising an exception if it comes across the type variable tv:
-型が循環する事（そして、我々の不健全な）を防ぐために、 'occurs check' が最初に実行されます: tv t'を含むトラバースt'は、型変数tvに遭遇した場合に例外を発生します:
+型が循環する事（そして、我々の不完全さ）を防ぐために、 'occurs check' が最初に実行されます: tv t'を含むトラバースt'は、型変数tvに遭遇した場合に例外を発生します:
 
 ```
      let rec unify : typ -> typ -> unit = fun t1 t2 ->
@@ -309,7 +309,7 @@ To prevent cyclical (and, for us, unsound) types, the 'occurs check' is performe
 ```
 
 The type checker is totally standard.
-型チェッカーはまったく標準的です。
+型チェッカーはまったくもって標準的な作りです。
 It infers the type for the expression exp in the type environment env:
 exp型の式をenv型の環境中で推論します：
 
@@ -338,12 +338,12 @@ The function inst instantiates a type schema, that is, replaces each QVar with a
 
 関数instはタイプスキーマをインスタンス化する、すなわち、それぞれのQVarを新鮮なTVarに置き換えます。
 It is also standard.
-これもまた標準的です。
+これもまた標準的で普通のやりかたです。
 The generalization function is unsound: it quantifies all free variables in the type regardless of the environment:
-一般化関数は不健全です: 環境内の型に関係なくすべての自由変数を定量化します:
+一般化関数は未完成です: 環境内の型に関係なくすべての自由変数を定量化してしまいます:
 
 ```
-let rec gen : typ -> typ = function      (* 不健全! *)
+let rec gen : typ -> typ = function      (* 未完成! *)
   | TVar {contents = Unbound name} -> QVar name
   | TVar {contents = Link ty}      -> gen ty
   | TArrow (ty1,ty2)               -> TArrow (gen ty1, gen ty2)
@@ -353,10 +353,10 @@ let rec gen : typ -> typ = function      (* 不健全! *)
 The quantification replaces a TVar with the corresponding QVar.
 定量化は、TVarを対応するQVarで置き換えます。
 The original TVar is hence implicitly deallocated: When a free variable is bound, it 'disappears', being replaced by the 'pointer' to the binder.
-元のTVarは、したがって、暗黙的に割り当てを解除されています: 自由変数がバインドされると、バインダーに対する「ポインタ」で置き換えられ、「消える」。
+元のTVarは以下の理由で暗黙的に割り当てを解除されています: 自由変数がバインドされると、バインダーに対する「ポインタ」で置き換えられ、「消える」ため。
 
 With respect to type variables, typeof allocates free variables, unifies them, and deallocates, after quantification.
-変数の型に関しては、typeof演算は定量化した後、自由変数、それらを単一化して、割り当てを解除を割り当てます。
+変数の型に関して、typeofは定量化した後に、自由変数を割り当て、それらを単一化して、割り当てを解除します。
 Let us type check simple examples observing the sequence of these three main operations that affect free type variables. 
 自由型変数に影響を与え、これらの3つの主要な一連の動作を観察する簡単な例を確認して入力してみましょう。
 The first example is the one where nothing should go wrong:
@@ -367,7 +367,7 @@ fun x -> let y = fun z -> z in y
 ```
 
 The trace of type-checking, showing only type-variable related operations, is as follows.
-次のように型チェックのトレースは、唯一の型の変数に関連する動作を示す、ある。
+次のように型チェックのトレースは、唯一の型変数に関連する動作を示します。
 
 ```
 1    ty_x = newvar ()          (* fun x -> ...               *)
@@ -380,16 +380,16 @@ The trace of type-checking, showing only type-variable related operations, is as
 ```
 
 The number in the first column is the depth for the recursive invocations of typeof.
-最初の列の数は、再帰呼び出しの深さであるtypeof演算。
+最初の列の数は、typeofの再帰呼び出しの深さです。
 Since typeof recurs on each non-leaf node of the abstract syntax tree (AST), this recursive invocation depth is the depth in the AST of the node being type checked. 
-以来、typeof演算は、抽象構文木（AST）の各非リーフノードに再発、この再帰呼び出しの深さがチェックノード人間タイプのASTにおける深さである。
+以来、typeofは、抽象構文木（AST）の各非リーフノードに再発、この再帰呼び出しの深さがチェックノード人間タイプのASTにおける深さである。
 The inferred type is 'a -> 'b -> 'b, as expected.
 推論された型は、期待どおり 'a -> 'b -> 'b です。
 Nothing went wrong.
 何も間違っていません。
 
 The second example is the one we saw before, for which the unsound generalization gives the unsound type 'a->'b:
-第二の例は、'a->'b は不健全な一般化は不健全型与えるために、我々が前に見たものです：
+第二の例は、'a->'b は不健全な一般化は不完全な型を与えるために、前に示したものです：
 
 ```
 fun x -> let y = x in y
@@ -1145,4 +1145,3 @@ FLOPS 2004, 196-213ページ
 Last updated March 7, 2013
 
 This site's top page is http://okmij.org/ftp/
-
