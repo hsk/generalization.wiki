@@ -1,3 +1,5 @@
+http://okmij.org/ftp/ML/generalization.html の翻訳
+
 # OCamlの型検査の働き - もしくは多相性とガベージコレクションが共通して持つ物
 # How OCaml type checker works -- or what polymorphism and garbage collection have in common
 
@@ -1143,5 +1145,4 @@ FLOPS 2004, 196-213ページ
 Last updated March 7, 2013
 
 This site's top page is http://okmij.org/ftp/
-
 
