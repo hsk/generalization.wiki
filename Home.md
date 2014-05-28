@@ -41,7 +41,7 @@ Uncannily, Rémy's algorithm views the region containment as a test if a type va
 Inside OCaml type checker
 OCaml内の型検査器
 
-- [8. Generalization with levels in OCaml OCamlでのレベルによる一般化](8.OCamlでのレベルによる一般化)
+- [6. Generalization with levels in OCaml OCaml内レベル一般化](6.OCaml内レベル一般化)
 - [9. Type Regions 型リージョン](9.型リージョン)
 - [10. Creating fresh type variables 新鮮な型変数の生成](10.新鮮な型変数の生成)
 - [11. The true complexity of generalization 真の一般化の複雑さ](11.真の一般化の複雑さ)
