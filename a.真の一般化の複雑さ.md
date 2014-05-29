@@ -1,6 +1,8 @@
 ## a.The true complexity of generalization
 ## a.真の一般化の複雑さ
 
+1.
+
 The let-generalization in OCaml is far more complex than what we have sketched earlier. 
 レット OCamlでは、一般化ははるかに複雑で、先ほどスケッチしたものを超えています。
 This section is to help appreciate the true complexity of generalization.
@@ -40,6 +42,10 @@ Here is the end of its code
 We see the familiar pattern:
 
      begin_def(); ... newvar () ... end_def(); generalize
+
+-----------
+
+2.
 
 But there is another traversal of the type, with generalize_expansive. That function is invoked only if the expression is expansive, that is, may have a visible effect -- for example, it is an application. The function Ctype.generalize_expansive traverses its argument type_expression; when it comes across a constructed type Tconstr(p,args) (such as the list type, etc), and is about to traverse an arg, generalize_expansive checks the declaration of the type p for the variance of that argument. If arg is covariant, generalize_expansive traverses arg and sets the levels of the components above the current_level to the generic_level. If arg is not covariant (e.g., the argument of ref and array type constructors), arg's components with the levels above the current are set to the current_level. The subsequent generalize will leave those levels as they are. This is how a so-called relaxed value restriction is implemented, which is responsible for inferring the polymorphic type for
 しかし、とのタイプの別のトラバーサルがあるgeneralize_expansiveは。例えば、それはアプリケーションであり、 -その機能はつまり、目に見える効果を有していてもよい、式が広大である場合にのみ呼び出される。機能Ctype.generalize_expansiveは 、引数横断type_expressionを、それが構築された型に遭遇するとき、Tconstr（P、引数）（リストタイプなどなど）、および横断しようとしている引数を、generalize_expansiveタイプの宣言小切手Pのためにその引数の分散。場合はargが共変である、generalize_expansiveは横断引数を上記の成分のレベルに設定current_levelをするgeneric_level。場合はargが共変ではありません（例えば、引数REFと配列型コンストラクタ）は、argに現在より上のレベルでのコンポーネントは次のように設定されてcurrent_level。その後の一般化は、そのままそれらのレベルのままになります。これは、いわゆるリラックス値制限をするための多相型を推論するための責任がある、どのように実装されるかである
