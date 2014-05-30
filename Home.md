@@ -21,10 +21,8 @@ http://okmij.org/ftp/ML/generalization.html の翻訳
 
 [](The attraction of the algorithm is its insight into type generalization as dependency tracking -- the same sort of tracking used in automated memory management such as regions and generational garbage collection. )
 このアルゴリズムの魅力は、依存関係の追跡などの型の一般化への洞察です - 同じ様な追跡手法は、リージョンおよび世代別ガベージコレクションなどの自動メモリー管理で使用されます。
-
 [](Generalization can be viewed as finding dominators in the type-annotated abstract syntax tree with edges for shared types.)
 一般化は、共有型のエッジを持つ型注釈付き抽象構文木に所有者を見つけることとみなすことができます。
-
 [](Fluet and Morrisett's type system for regions and MetaOCaml environment classifiers use the generalization of a type variable as a criterion of region containment.)
 FluetとMorrisettのリージョン型システムや、MetaOCaml環境分類器ではリージョン封じ込めの判定基準として型変数の一般化を使用しています。
 [](Uncannily, Rémy's algorithm views the region containment as a test if a type variable is generalizable.)
