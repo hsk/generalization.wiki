@@ -1,7 +1,7 @@
 http://okmij.org/ftp/ML/generalization.html の翻訳
 
-# OCamlの型検査の働き   もしくは多相性とガベージコレクションが共通して持つ物
-# How OCaml type checker works -- or what polymorphism and garbage collection have in common
+## OCamlの型検査の働き   もしくは多相性とガベージコレクションが共通して持つ物
+## How OCaml type checker works -- or what polymorphism and garbage collection have in common
 
 There is more to Hindley-Milner type inference than the Algorithm W.
 アルゴリズムWと言っただけではヒンドリー·ミルナーの型推論の説明として不十分です。
@@ -32,7 +32,7 @@ Uncannily, Rémy's algorithm views the region containment as a test if a type va
 
 - [1. Introduction はじめに](1.はじめに)
 - [2. Generalization 一般化](2.一般化)
-- [3. Unsound generalization as memory mismanagement メモリ管理ミスなどがある不完全な一般化](3.メモリ管理ミスなどがある不完全な一般化)
+- [3. Unsound generalization as memory mismanagement メモリ管理ミスがある不完全な一般化](3.メモリ管理ミスがある不完全な一般化)
 - [4. Efficient generalization with levels レベルによる効率的な一般化](4.レベルによる効率的な一般化)
 - [5. Even more efficient level-based generalization さらに効率的なレベルベースの​​一般化](5.さらに効率的なレベルベースの​​一般化)
 - [7. Type Regions 型リージョン](7.型リージョン)
