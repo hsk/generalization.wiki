@@ -2,7 +2,7 @@
 
 1.
 
-The let-generalization in OCaml is far more complex than what we have sketched earlier. 
+The let-generalization in OCaml is far more complex than what we have sketched earlier.
 レット OCamlでは、一般化ははるかに複雑で、先ほどスケッチしたものを超えています。
 This section is to help appreciate the true complexity of generalization.
 このセクションでは、一般化の真の複雑さに感謝を支援することです。
@@ -17,30 +17,32 @@ Here is the end of its code
 ここでは、そのコードの終わりです
 
 ```
-     begin_def ();
-     ...
-     let exp_list =
-      List.map2
-        (fun (spat, sexp) (pat, slot) -> .... （* 式の型チェック *）
-          type_expect exp_env sexp pat.pat_type)
-        spat_sexp_list pat_slot_list in
-     ...
-     end_def();
-     List.iter2
-       (fun pat exp ->
-          if not (is_nonexpansive exp) then
-            iter_pattern (fun pat -> generalize_expansive env pat.pat_type) pat)
-       pat_list exp_list;
-     List.iter
-       (fun pat -> iter_pattern (fun pat -> generalize pat.pat_type) pat)
-       pat_list;
-     (List.combine pat_list exp_list, new_env, unpacks)
+begin_def ();
+...
+let exp_list =
+List.map2
+  (fun (spat, sexp) (pat, slot) -> .... （* 式の型チェック *）
+    type_expect exp_env sexp pat.pat_type)
+  spat_sexp_list pat_slot_list in
+...
+end_def();
+List.iter2
+ (fun pat exp ->
+    if not (is_nonexpansive exp) then
+      iter_pattern (fun pat -> generalize_expansive env pat.pat_type) pat)
+ pat_list exp_list;
+List.iter
+ (fun pat -> iter_pattern (fun pat -> generalize pat.pat_type) pat)
+ pat_list;
+(List.combine pat_list exp_list, new_env, unpacks)
 ```
 
 私たちは、お馴染みのパターンを参照してください。
 We see the familiar pattern:
 
-     begin_def(); ... newvar () ... end_def(); generalize
+```
+begin_def(); ... newvar () ... end_def(); generalize
+```
 
 -----------
 
@@ -61,9 +63,11 @@ The subsequent generalize will leave those levels as they are.
 This is how a so-called relaxed value restriction is implemented, which is responsible for inferring the polymorphic type for
 これは、いわゆるリラックス値制限をするための多相型を推論するための責任がある、どのように実装されるかである
 
-     # let x = (fun y -> print_string "ok"; y) [];;
-     ok
-     val x : 'a list = []
+```
+# let x = (fun y -> print_string "ok"; y) [];;
+ok
+val x : 'a list = []
+```
 
 Here, x is bound to an application, which is not a syntactically value and which is expansive.
 ここで、xが構文的価値とその広大されないアプリケーションにバインドされています。
@@ -78,7 +82,9 @@ Without the relaxed value restriction, MetaOCaml will be hardly usable.
 For example,
 例えば、
 
-     let x = .<1 + .~(...)>.
+```
+let x = .<1 + .~(...)>.
+```
 
 is an expression, so the classifier cannot be generalized and hence x cannot be run.
 式であるため、分類器は一般化することはできないので、X実行することはできません。
@@ -86,7 +92,7 @@ is an expression, so the classifier cannot be generalized and hence x cannot be 
 #### References
 #### 参考資料
 
-Jacques Garrigue: Relaxing the Value Restriction 
+Jacques Garrigue: Relaxing the Value Restriction
 
 FLOPS 2004, pp. 196-213
 
@@ -98,6 +104,6 @@ Last updated March 7, 2013
 
 This site's top page is http://okmij.org/ftp/
 
-oleg-at-pobox.com or oleg-at-okmij.org 
+oleg-at-pobox.com or oleg-at-okmij.org
 
 Your comments, problem reports, questions are very welcome!
